@@ -371,22 +371,30 @@ var PUBLISHED = [{
   meta:   'Amogh Sai Krishnan · Preprint, Zenodo · 7 November 2026',
   href:   'https://zenodo.org/records/24042688'
 },{
+  title:   'The Invention of Invention: The Industrialization of Original Discovery',
+  meta:    'Amogh Sai Krishnan · Essay, Zenodo · 28 November 2026',
+  summary: 'An essay on making the discovery of new methods, not only the sharing of existing knowledge, something that can spread like earlier technologies; it introduces zeroth-principles thinking and discovery capital.',
+  href:    'https://zenodo.org/records/24827676'
+},{
   title:   'Algebra Does Not Shortcut Satisfiability: Exact Composition Forces Exponential Dimension',
-  meta:    'Amogh Sai Krishnan · Technical note, not peer reviewed · 30 December 2026',
+  meta:    'Amogh Sai Krishnan · Technical note, Zenodo · 30 December 2026 · Not peer reviewed',
   summary: 'Any exact algebraic encoding that turns \u201cand\u201d into multiplication and unsatisfiability into zero needs at least 2\u207F dimensions for n variables, even on problems that are easy to decide: the cost of the problem moves, it does not disappear.',
-  href:    'research-papers/algebra-does-not-shortcut-satisfiability.pdf', local: true,
-  links:   [{text: 'Proofs, Lean files and checks', href: 'https://github.com/amogh-code/sat-representation-hall-proofs'}]
+  href:    'https://zenodo.org/records/25803143',
+  links:   [{text: 'PDF', href: 'research-papers/algebra-does-not-shortcut-satisfiability.pdf', local: true},
+            {text: 'Proofs, Lean files and checks', href: 'https://github.com/amogh-code/sat-representation-hall-proofs'}]
 },{
   title:   'Easy to Check, Hard to Find: Hall Certificates and a Lov\u00E1sz Theta Separation in the Setting of P versus NP',
-  meta:    'Amogh Sai Krishnan · Technical note, not peer reviewed · 30 December 2026',
+  meta:    'Amogh Sai Krishnan · Technical note, Zenodo · 30 December 2026 · Not peer reviewed',
   summary: 'A simple pigeonhole-style certificate of unsatisfiability can be checked in quadratic time, yet deciding whether one exists is NP-complete; the Lov\u00E1sz theta function still recognises every formula that has one, in polynomial time.',
-  href:    'research-papers/easy-to-check-hard-to-find.pdf', local: true,
-  links:   [{text: 'Proofs, certificates and checks', href: 'https://github.com/amogh-code/sat-representation-hall-proofs'}]
+  href:    'https://zenodo.org/records/25803521',
+  links:   [{text: 'PDF', href: 'research-papers/easy-to-check-hard-to-find.pdf', local: true},
+            {text: 'Proofs, certificates and checks', href: 'https://github.com/amogh-code/sat-representation-hall-proofs'}]
 },{
   title:   'SWEEP: On the Elimination of Redundant Mathematical Search',
-  meta:    'Amogh Sai Krishnan · Experimental study, not peer reviewed · 30 December 2026',
+  meta:    'Amogh Sai Krishnan · Technical note, Zenodo · 30 December 2026 · Not peer reviewed',
   summary: 'A search that merges sub-problems differing only in which variables are negated, using a canonical form computed by linear algebra over GF(2), with exact state counts for linear equations and proved limits on random formulas.',
-  href:    'research-papers/sweep-elimination-of-redundant-search.pdf', local: true
+  href:    'https://zenodo.org/records/25789500',
+  links:   [{text: 'PDF', href: 'research-papers/sweep-elimination-of-redundant-search.pdf', local: true}]
 }];
 
 var doc=document.documentElement;
@@ -505,7 +513,7 @@ function render(list){
     slot.innerHTML='<h2 class="paper-title"><a href="'+esc(p.href)+'" rel="noopener"'+(p.local?' target="_blank"':'')+'>'+esc(p.title)+'</a></h2>'+
       '<p class="paper-meta">'+p.meta.split(' · ').map(function(m){ return '<span>'+esc(m)+'</span>'; }).join(' · ')+'</p>'+
       (p.summary?'<p class="paper-summary">'+esc(p.summary)+'</p>':'')+
-      (p.links&&p.links.length?'<p class="paper-meta">'+p.links.map(function(l){ return '<a href="'+esc(l.href)+'" rel="noopener">'+esc(l.text)+'</a>'; }).join(' · ')+'</p>':'');
+      (p.links&&p.links.length?'<p class="paper-meta">'+p.links.map(function(l){ return '<a href="'+esc(l.href)+'" rel="noopener"'+(l.local?' target="_blank"':'')+'>'+esc(l.text)+'</a>'; }).join(' · ')+'</p>':'');
   }
   if(list.length<2){ picker.hidden=true; show(0); return; }
   var prev=+select.value||0;
@@ -520,7 +528,7 @@ function discover(){
   try{ cached=JSON.parse(localStorage.getItem(key)||'null'); }catch(e){}
   function use(files){
     var onSite=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-    var listed=PUBLISHED.map(function(p){ return p.href.split('/').pop(); });
+    var listed=[]; PUBLISHED.forEach(function(p){ [p].concat(p.links||[]).forEach(function(l){ listed.push(l.href.split('/').pop()); }); });
     var extra=files.filter(function(f){ return f&&f.type==='file'&&/\.pdf$/i.test(f.name)&&listed.indexOf(f.name)<0; })
       .sort(function(a,b){ return a.name.localeCompare(b.name,undefined,{numeric:true}); })
       .map(function(f){ return {title:titleFromFile(f.name),meta:'PDF',local:true,
